@@ -50,7 +50,7 @@ const SANS = 'var(--font-dm-sans), "DM Sans", Arial, sans-serif';
 // tamanho padrão do tema (1rem), desproporcional ao resto do chat.
 const FIELD_SX = {
   "& .MuiInputLabel-root": { fontSize: 14, lineHeight: 1.4 },
-  "& .MuiInputBase-input": { fontSize: 14 },
+  "& .MuiInputBase-input": { fontSize: 14,  height: "2.4em" },
 } as const;
 
 // Mesmo número já usado nos botões de WhatsApp da LandingPage.
