@@ -46,6 +46,13 @@ const MUTED = "#6b746f";
 const LINE = "#ddd8cc";
 const SANS = 'var(--font-dm-sans), "DM Sans", Arial, sans-serif';
 
+// Campos do formulário: tamanho explícito para o label não herdar o
+// tamanho padrão do tema (1rem), desproporcional ao resto do chat.
+const FIELD_SX = {
+  "& .MuiInputLabel-root": { fontSize: 14, lineHeight: 1.4 },
+  "& .MuiInputBase-input": { fontSize: 14 },
+} as const;
+
 // Mesmo número já usado nos botões de WhatsApp da LandingPage.
 const WHATSAPP_NUMBER = "5571996553137";
 
@@ -301,6 +308,7 @@ export default function ChatBot() {
                   size="small"
                   autoComplete="name"
                   fullWidth
+                  sx={FIELD_SX}
                 />
                 <TextField
                   label="Seu WhatsApp (com DDD)"
@@ -310,6 +318,7 @@ export default function ChatBot() {
                   autoComplete="tel"
                   inputMode="tel"
                   fullWidth
+                  sx={FIELD_SX}
                 />
                 <FormControlLabel
                   control={
