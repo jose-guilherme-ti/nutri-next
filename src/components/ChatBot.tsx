@@ -249,20 +249,20 @@ export default function ChatBot() {
           elevation={0}
           sx={{
             position: "fixed",
-            right: { xs: 14, sm: 22 },
-            bottom: { xs: 146, sm: 164 },
-            width: { xs: "calc(100vw - 28px)", sm: 380 },
+            right: { xs: 12, sm: 22 },
+            bottom: { xs: "calc(144px + env(safe-area-inset-bottom))", sm: 164 },
+            width: { xs: "calc(100vw - 24px)", sm: 380 },
             maxWidth: 380,
             // Painel alto de propósito: a área de respostas precisa caber
             // a mensagem inteira, não uma faixinha rolável. No mobile usa
             // quase toda a altura, mantendo margem no topo e os botões
             // flutuantes livres abaixo.
             height: {
-              xs: "calc(100dvh - 162px)",
+              xs: "calc(100dvh - 160px - env(safe-area-inset-bottom))",
               sm: "min(680px, calc(100dvh - 180px))",
             },
             maxHeight: {
-              xs: "calc(100dvh - 162px)",
+              xs: "calc(100dvh - 160px - env(safe-area-inset-bottom))",
               sm: "min(680px, calc(100dvh - 180px))",
             },
             display: "flex",
@@ -514,10 +514,16 @@ export default function ChatBot() {
         startIcon={<BotMessageSquare size={20} aria-hidden="true" />}
         sx={{
           position: "fixed",
-          // Mesmo lado do botão flutuante "Fale comigo" (right/bottom 22),
-          // empilhado logo acima dele, sem sobrepor no mobile.
-          right: 22,
-          bottom: { xs: 84, sm: 92 },
+          // Mesmo lado do botão flutuante "Fale comigo", empilhado logo
+          // acima dele. No mobile os dois mantêm ícone + rótulo, com
+          // altura confortável de toque e margem da borda direita para
+          // ficarem inteiros dentro da tela (sem corte/espremimento).
+          right: { xs: 20, sm: 22 },
+          bottom: {
+            xs: "calc(80px + env(safe-area-inset-bottom))",
+            sm: 92,
+          },
+          minHeight: 52,
           bgcolor: GREEN,
           color: "#fff",
           borderRadius: "100px",
@@ -534,12 +540,12 @@ export default function ChatBot() {
             transform: "translateY(-4px) scale(1.03)",
           },
           "@media(max-width:850px)": {
-            minWidth: 50,
-            width: 50,
-            height: 50,
-            p: 0,
-            "& .MuiButton-startIcon": { m: 0 },
-            "& .MuiButton-startIcon + *": { display: "none" },
+            minWidth: 0,
+            height: 52,
+            px: 2,
+            py: 0,
+            fontSize: 14,
+            whiteSpace: "nowrap",
           },
         }}
       >
