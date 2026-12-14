@@ -546,6 +546,7 @@ export default function ChatBot() {
             py: 0,
             fontSize: 14,
             whiteSpace: "nowrap",
+            right: "38px"
           },
         }}
       >

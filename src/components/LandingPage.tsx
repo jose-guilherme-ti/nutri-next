@@ -1502,6 +1502,7 @@ export default function LandingPage() {
             py: 0,
             fontSize: 14,
             whiteSpace: "nowrap",
+            right: "38px"
           },
         }}
       >
