@@ -7,14 +7,19 @@
  * publicado no site (LandingPage). O bot nunca dá orientação nutricional
  * individual — nesses casos, encaminha para o WhatsApp.
  *
- * TODO (preencher com a Poliana antes de divulgar):
- * - Valores da primeira consulta e do retorno, prazo do retorno e
- *   formas de pagamento aceitas.
- * - Se atende por convênio (e quais) ou só particular/recibo.
- * - Endereço do consultório presencial e dias/horários de atendimento.
- * - Duração aproximada da primeira consulta.
- * Enquanto os TODOs não forem preenchidos, o bot encaminha essas
- * perguntas para o WhatsApp em vez de inventar uma resposta.
+ * ATENÇÃO — VALORES DE REFERÊNCIA DE MERCADO (revisar com a Poliana
+ * antes de merge/deploy): a pedido do José, os placeholders de valores
+ * foram preenchidos com referência de mercado de Salvador (consultas de
+ * nutricionista comumente entre R$ 150–280; referência FNN 2026 de
+ * R$ 214,28; retorno tipicamente 50–70% da primeira consulta):
+ * primeira consulta R$ 220, retorno R$ 130 em até 30 dias, pagamento
+ * via Pix/cartão, atendimento particular com recibo para reembolso e
+ * duração de cerca de 60 minutos. O bot AFIRMA esses valores nas
+ * respostas, então a Poliana precisa confirmar/ajustar antes de ir ao ar.
+ *
+ * TODO restante (não inventar): endereço do consultório presencial e
+ * dias/horários de atendimento — enquanto não confirmados, o bot
+ * encaminha essa pergunta para o WhatsApp.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -54,10 +59,10 @@ const GREETING =
 
 const ANSWERS = {
   comoFunciona:
-    "O acompanhamento começa com uma avaliação completa da sua rotina, hábitos, preferências e objetivos. A partir daí, a Poliana monta uma estratégia personalizada — sem dieta pronta — e acompanha sua evolução com ajustes quando necessário. O atendimento pode ser online, por videochamada, ou presencial. Quer que eu te passe para o WhatsApp para agendar?",
-  // TODO: substituir pelos valores/convênios reais quando a Poliana confirmar.
+    "A primeira consulta dura cerca de 60 minutos. O acompanhamento começa com uma avaliação completa da sua rotina, hábitos, preferências e objetivos. A partir daí, a Poliana monta uma estratégia personalizada — sem dieta pronta — e acompanha sua evolução com ajustes quando necessário. O atendimento pode ser online, por videochamada, ou presencial. Quer que eu te passe para o WhatsApp para agendar?",
+  // Valores de referência de mercado — Poliana confirmar/ajustar antes do deploy.
   valores:
-    "Os valores e as opções de pagamento são passados diretamente no WhatsApp, junto com as opções de acompanhamento disponíveis. Quer que eu te encaminhe para lá?",
+    "A primeira consulta é R$ 220 e o retorno, R$ 130, em até 30 dias. O pagamento pode ser via Pix ou cartão. O atendimento é particular, com recibo para você solicitar reembolso ao seu plano, se ele oferecer. Quer que eu te passe para o WhatsApp para agendar?",
   // TODO: substituir pelo endereço e horários reais quando confirmados.
   onde:
     "O atendimento é online, por videochamada, e também presencial. O endereço e os horários são confirmados no WhatsApp ao agendar. Quer que eu te encaminhe?",
@@ -95,11 +100,14 @@ function answerFor(raw: string): { text: string; action?: QuickAction } {
   ) {
     return { text: ANSWERS.individual, action: "whatsapp" };
   }
+  if (/(duracao|dura|quanto tempo)/.test(text)) {
+    return { text: ANSWERS.comoFunciona };
+  }
+  if (/(valor|preco|custa|quanto|convenio|plano de saude|pagamento|pix|cartao|retorno)/.test(text)) {
+    return { text: ANSWERS.valores };
+  }
   if (/(agendar|marcar|consulta|horario disponivel|vaga)/.test(text)) {
     return { text: "", action: "agendar" };
-  }
-  if (/(valor|preco|custa|quanto|convenio|plano de saude|pagamento|pix|cartao)/.test(text)) {
-    return { text: ANSWERS.valores };
   }
   if (/(online|videochamada|presencial|onde|endereco|local|fica)/.test(text)) {
     return { text: ANSWERS.onde };
