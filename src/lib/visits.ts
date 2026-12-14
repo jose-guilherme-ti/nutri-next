@@ -18,13 +18,13 @@ export async function recordVisit(opts: {
   const ipHash = opts.ipHash || null;
 
   // Garante linha de stats
-  let insert1 = await query(
+  await query(
     `INSERT INTO site_visit_stats (id, total_visits)
      VALUES (1, 0)
      ON CONFLICT (id) DO NOTHING`
   );
 
-  let insert2 = await query(
+  await query(
     `INSERT INTO site_visits (path, user_agent, ip_hash)
      VALUES ($1, $2, $3)`,
     [path, userAgent, ipHash]
