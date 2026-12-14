@@ -45,10 +45,15 @@ describe("ChatBot", () => {
       screen.getByRole("button", { name: "Quanto custa a consulta?" }),
     );
     expect(screen.getByText(/primeira consulta é R\$ 220/i)).toBeInTheDocument();
+    // As perguntas frequentes recolhem para a resposta ficar visível
+    // por completo na área de mensagens.
+    expect(
+      screen.queryByRole("button", { name: "Quanto custa a consulta?" }),
+    ).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Dúvidas" }));
     expect(
-      screen.getByText(/escolha uma pergunta frequente/i),
+      screen.getByRole("button", { name: "Quanto custa a consulta?" }),
     ).toBeInTheDocument();
   });
 
