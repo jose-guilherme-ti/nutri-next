@@ -164,8 +164,14 @@ export default function ChatBot() {
   }, [open]);
 
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [messages, collecting]);
+    // Sempre traz a mensagem mais recente para a área visível.
+    const log = logRef.current;
+    if (log) {
+      requestAnimationFrame(() =>
+        log.scrollTo({ top: log.scrollHeight, behavior: "smooth" }),
+      );
+    }
+  }, [messages, collecting, showDoubts, open]);
 
   const push = (from: Message["from"], text: string) =>
     setMessages((prev) => [...prev, { from, text }]);
@@ -175,6 +181,10 @@ export default function ChatBot() {
 
   const handleAction = (action: QuickAction, label: string) => {
     push("user", label);
+    // Ao escolher uma resposta, recolhe as perguntas frequentes para a
+    // área de mensagens ficar livre para ler a resposta por completo.
+    // O botão "Dúvidas" reabre a lista.
+    if (action !== "duvidas") setShowDoubts(false);
     if (action === "duvidas") {
       setShowDoubts(true);
       push(
@@ -241,9 +251,20 @@ export default function ChatBot() {
             position: "fixed",
             right: { xs: 14, sm: 22 },
             bottom: { xs: 146, sm: 164 },
-            width: { xs: "calc(100vw - 28px)", sm: 360 },
-            maxWidth: 360,
-            maxHeight: "min(560px, calc(100vh - 180px))",
+            width: { xs: "calc(100vw - 28px)", sm: 380 },
+            maxWidth: 380,
+            // Painel alto de propósito: a área de respostas precisa caber
+            // a mensagem inteira, não uma faixinha rolável. No mobile usa
+            // quase toda a altura, mantendo margem no topo e os botões
+            // flutuantes livres abaixo.
+            height: {
+              xs: "calc(100dvh - 162px)",
+              sm: "min(680px, calc(100dvh - 180px))",
+            },
+            maxHeight: {
+              xs: "calc(100dvh - 162px)",
+              sm: "min(680px, calc(100dvh - 180px))",
+            },
             display: "flex",
             flexDirection: "column",
             borderRadius: "20px",
@@ -258,7 +279,7 @@ export default function ChatBot() {
             direction="row"
             alignItems="center"
             justifyContent="space-between"
-            sx={{ bgcolor: GREEN, color: "#fff", px: 2.25, py: 1.75 }}
+            sx={{ bgcolor: GREEN, color: "#fff", px: 2.25, py: 1.5, flexShrink: 0 }}
           >
             <Box>
               <Typography sx={{ fontWeight: 700, fontSize: 15 }}>
@@ -281,6 +302,9 @@ export default function ChatBot() {
             ref={logRef}
             aria-live="polite"
             sx={{
+              // Ocupa todo o espaço livre do painel e rola por dentro.
+              flex: 1,
+              minHeight: 0,
               overflowY: "auto",
               px: 2,
               py: 2,
@@ -294,6 +318,7 @@ export default function ChatBot() {
               <Box
                 key={index}
                 sx={{
+                  flexShrink: 0,
                   alignSelf:
                     message.from === "user" ? "flex-end" : "flex-start",
                   maxWidth: "85%",
@@ -319,6 +344,7 @@ export default function ChatBot() {
               <Stack
                 gap={1.5}
                 sx={{
+                  flexShrink: 0,
                   bgcolor: "#fff",
                   border: `1px solid ${LINE}`,
                   borderRadius: "16px",
@@ -382,8 +408,8 @@ export default function ChatBot() {
           <Stack
             direction="row"
             flexWrap="wrap"
-            gap={1}
-            sx={{ px: 2, pt: 1.5, bgcolor: "#fff" }}
+            gap={0.75}
+            sx={{ px: 2, pt: 1, bgcolor: "#fff", flexShrink: 0 }}
           >
             {QUICK_REPLIES.map(({ label, action }) => (
               <Button
@@ -396,7 +422,11 @@ export default function ChatBot() {
                   borderColor: LINE,
                   color: GREEN,
                   fontWeight: 600,
-                  fontSize: 12.5,
+                  fontSize: 12,
+                  px: 1.25,
+                  py: 0.4,
+                  minHeight: 30,
+                  lineHeight: 1.3,
                   textTransform: "none",
                   "&:hover": { borderColor: ORANGE, bgcolor: CREAM },
                 }}
@@ -410,9 +440,9 @@ export default function ChatBot() {
             <Stack
               direction="row"
               flexWrap="wrap"
-              gap={1}
+              gap={0.75}
               aria-label="Perguntas frequentes"
-              sx={{ px: 2, pt: 1.5, bgcolor: "#fff" }}
+              sx={{ px: 2, pt: 1, bgcolor: "#fff", flexShrink: 0 }}
             >
               {DOUBT_REPLIES.map(({ label, action }) => (
                 <Button
@@ -425,7 +455,11 @@ export default function ChatBot() {
                     borderColor: ORANGE,
                     color: GREEN,
                     fontWeight: 600,
-                    fontSize: 12.5,
+                    fontSize: 12,
+                    px: 1.25,
+                    py: 0.4,
+                    minHeight: 30,
+                    lineHeight: 1.3,
                     textTransform: "none",
                     "&:hover": { borderColor: GREEN, bgcolor: CREAM },
                   }}
@@ -440,7 +474,7 @@ export default function ChatBot() {
             direction="row"
             alignItems="center"
             gap={1}
-            sx={{ p: 1.5, bgcolor: "#fff" }}
+            sx={{ p: 1.5, bgcolor: "#fff", flexShrink: 0 }}
           >
             <TextField
               inputRef={inputRef}
