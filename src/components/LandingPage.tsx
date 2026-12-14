@@ -29,6 +29,7 @@ import {
 } from "@mui/material";
 import Counter from "@/components/Counter";
 import Sorteio from "@/components/Sorteio";
+import VisitCounter from "@/components/VisitCounter";
 
 const GREEN = "#173f35";
 const GREEN_DARK = "#0f3028";
@@ -1443,6 +1444,9 @@ export default function LandingPage() {
             <span>
               © 2027 Nutri Poliana. Dados e depoimentos desta demonstração são
               fictícios.
+            </span>
+            <span>
+               <VisitCounter track variant="footer" />
             </span>
             <span>CRN 00000 • Salvador/BA</span>
           </Box>
