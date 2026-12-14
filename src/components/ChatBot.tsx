@@ -81,12 +81,25 @@ const ANSWERS = {
 
 const QUICK_REPLIES = [
   { label: "Agendar consulta", action: "agendar" },
+  { label: "Dúvidas", action: "duvidas" },
   { label: "Valores e convênios", action: "valores" },
   { label: "Como funciona", action: "comoFunciona" },
   { label: "Falar no WhatsApp", action: "whatsapp" },
 ] as const;
 
-type QuickAction = (typeof QUICK_REPLIES)[number]["action"];
+// Perguntas frequentes mostradas ao tocar em "Dúvidas"; reaproveitam
+// as mesmas respostas prontas (sem inventar nada novo).
+const DOUBT_REPLIES = [
+  { label: "Quanto custa a consulta?", action: "valores" },
+  { label: "Atende por convênio?", action: "valores" },
+  { label: "Atende online?", action: "onde" },
+  { label: "Como funciona a primeira consulta?", action: "comoFunciona" },
+  { label: "Onde fica o consultório?", action: "onde" },
+] as const;
+
+type QuickAction =
+  | (typeof QUICK_REPLIES)[number]["action"]
+  | (typeof DOUBT_REPLIES)[number]["action"];
 
 function normalize(text: string) {
   return text
@@ -132,7 +145,12 @@ export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { from: "bot", text: GREETING },
+    {
+      from: "bot",
+      text: "Tem alguma dúvida? Escolha uma pergunta frequente abaixo ou escreva a sua.",
+    },
   ]);
+  const [showDoubts, setShowDoubts] = useState(true);
   const [input, setInput] = useState("");
   const [collecting, setCollecting] = useState(false);
   const [name, setName] = useState("");
@@ -157,7 +175,13 @@ export default function ChatBot() {
 
   const handleAction = (action: QuickAction, label: string) => {
     push("user", label);
-    if (action === "whatsapp") {
+    if (action === "duvidas") {
+      setShowDoubts(true);
+      push(
+        "bot",
+        "Claro! Escolha uma pergunta frequente abaixo ou escreva a sua dúvida. Para orientação nutricional individual, quem responde é a Poliana, pelo WhatsApp.",
+      );
+    } else if (action === "whatsapp") {
       push("bot", "Te levo para o WhatsApp agora. Até já!");
       openWhatsApp(
         "Olá! Quero saber como funciona o acompanhamento nutricional.",
@@ -215,11 +239,11 @@ export default function ChatBot() {
           elevation={0}
           sx={{
             position: "fixed",
-            left: { xs: 14, sm: 22 },
-            bottom: { xs: 84, sm: 92 },
+            right: { xs: 14, sm: 22 },
+            bottom: { xs: 146, sm: 164 },
             width: { xs: "calc(100vw - 28px)", sm: 360 },
             maxWidth: 360,
-            maxHeight: "min(560px, calc(100vh - 120px))",
+            maxHeight: "min(560px, calc(100vh - 180px))",
             display: "flex",
             flexDirection: "column",
             borderRadius: "20px",
@@ -382,6 +406,36 @@ export default function ChatBot() {
             ))}
           </Stack>
 
+          {showDoubts && (
+            <Stack
+              direction="row"
+              flexWrap="wrap"
+              gap={1}
+              aria-label="Perguntas frequentes"
+              sx={{ px: 2, pt: 1.5, bgcolor: "#fff" }}
+            >
+              {DOUBT_REPLIES.map(({ label, action }) => (
+                <Button
+                  key={label}
+                  onClick={() => handleAction(action, label)}
+                  size="small"
+                  variant="outlined"
+                  sx={{
+                    borderRadius: "100px",
+                    borderColor: ORANGE,
+                    color: GREEN,
+                    fontWeight: 600,
+                    fontSize: 12.5,
+                    textTransform: "none",
+                    "&:hover": { borderColor: GREEN, bgcolor: CREAM },
+                  }}
+                >
+                  {label}
+                </Button>
+              ))}
+            </Stack>
+          )}
+
           <Stack
             direction="row"
             alignItems="center"
@@ -422,12 +476,14 @@ export default function ChatBot() {
       <Button
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label={open ? "Fechar assistente virtual" : "Abrir assistente virtual"}
+        aria-label={open ? "Fechar dúvidas" : "Abrir dúvidas"}
         startIcon={<MessageCircle fill="currentColor" />}
         sx={{
           position: "fixed",
-          left: 22,
-          bottom: 22,
+          // Mesmo lado do botão flutuante "Fale comigo" (right/bottom 22),
+          // empilhado logo acima dele, sem sobrepor no mobile.
+          right: 22,
+          bottom: { xs: 84, sm: 92 },
           bgcolor: GREEN,
           color: "#fff",
           borderRadius: "100px",
@@ -453,7 +509,7 @@ export default function ChatBot() {
           },
         }}
       >
-        Dúvidas?
+        Dúvidas
       </Button>
     </Box>
   );

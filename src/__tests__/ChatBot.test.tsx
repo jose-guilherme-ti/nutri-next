@@ -4,7 +4,7 @@ import ChatBot from "@/components/ChatBot";
 describe("ChatBot", () => {
   it("abre com a saudação e os botões iniciais", () => {
     render(<ChatBot />);
-    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
 
     expect(
       screen.getByText(/assistente virtual da Poliana/i),
@@ -21,11 +21,40 @@ describe("ChatBot", () => {
     expect(
       screen.getByRole("button", { name: "Falar no WhatsApp" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Dúvidas" }),
+    ).toBeInTheDocument();
+  });
+
+  it("botão flutuante Dúvidas abre nas perguntas frequentes", () => {
+    render(<ChatBot />);
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
+
+    expect(screen.getByText(/pergunta frequente/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Quanto custa a consulta?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Atende online?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Onde fica o consultório?" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Quanto custa a consulta?" }),
+    );
+    expect(screen.getByText(/primeira consulta é R\$ 220/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Dúvidas" }));
+    expect(
+      screen.getByText(/escolha uma pergunta frequente/i),
+    ).toBeInTheDocument();
   });
 
   it("responde como funciona com o conteúdo do site", () => {
     render(<ChatBot />);
-    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
     fireEvent.click(screen.getByRole("button", { name: "Como funciona" }));
 
     expect(screen.getByText(/avaliação completa/i)).toBeInTheDocument();
@@ -33,7 +62,7 @@ describe("ChatBot", () => {
 
   it("responde valores de referência de mercado e duração", () => {
     render(<ChatBot />);
-    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
     fireEvent.click(screen.getByRole("button", { name: "Valores e convênios" }));
 
     expect(screen.getByText(/primeira consulta é R\$ 220/i)).toBeInTheDocument();
@@ -47,7 +76,7 @@ describe("ChatBot", () => {
   it("não dá orientação nutricional individual e encaminha ao WhatsApp", () => {
     const openSpy = jest.spyOn(window, "open").mockImplementation(() => null);
     render(<ChatBot />);
-    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
 
     fireEvent.change(screen.getByLabelText("Escreva sua dúvida"), {
       target: { value: "Posso comer carboidrato à noite?" },
@@ -68,7 +97,7 @@ describe("ChatBot", () => {
   it("coleta só nome e WhatsApp, com consentimento, para agendar", () => {
     const openSpy = jest.spyOn(window, "open").mockImplementation(() => null);
     render(<ChatBot />);
-    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByLabelText("Abrir dúvidas"));
     fireEvent.click(screen.getByRole("button", { name: "Agendar consulta" }));
 
     const submit = screen.getByRole("button", {
