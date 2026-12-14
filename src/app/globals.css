@@ -8,4 +8,7 @@ html {
 
 body {
   margin: 0;
+  /* Elementos decorativos absolutos não podem alargar a página e
+     deslocar/cortar os botões flutuantes no mobile. */
+  overflow-x: clip;
 }
