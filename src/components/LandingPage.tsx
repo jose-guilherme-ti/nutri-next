@@ -1476,8 +1476,11 @@ export default function LandingPage() {
         startIcon={<WhatsAppIcon />}
         sx={{
           position: "fixed",
-          right: 22,
-          bottom: 22,
+          // Margem da borda direita + safe-area no mobile, para o botão
+          // ficar inteiro dentro da tela, alinhado com o "Dúvidas" acima.
+          right: { xs: 20, sm: 22 },
+          bottom: { xs: "calc(16px + env(safe-area-inset-bottom))", sm: 22 },
+          minHeight: 52,
           bgcolor: "#1ca86b",
           color: "#fff",
           borderRadius: "100px",
@@ -1493,12 +1496,12 @@ export default function LandingPage() {
             boxShadow: "0 12px 30px rgba(28,168,107,.35)",
           },
           "@media(max-width:850px)": {
-            minWidth: 50,
-            width: 50,
-            height: 50,
-            p: 0,
-            "& .MuiButton-startIcon": { m: 0 },
-            "& .MuiButton-startIcon + *": { display: "none" },
+            minWidth: 0,
+            height: 52,
+            px: 2,
+            py: 0,
+            fontSize: 14,
+            whiteSpace: "nowrap",
           },
         }}
       >
