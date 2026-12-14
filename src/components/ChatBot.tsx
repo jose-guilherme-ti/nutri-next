@@ -23,7 +23,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Send, X } from "lucide-react";
+import { BotMessageSquare, Send, X } from "lucide-react";
 import {
   Box,
   Button,
@@ -511,7 +511,7 @@ export default function ChatBot() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={open ? "Fechar dúvidas" : "Abrir dúvidas"}
-        startIcon={<MessageCircle fill="currentColor" />}
+        startIcon={<BotMessageSquare size={20} aria-hidden="true" />}
         sx={{
           position: "fixed",
           // Mesmo lado do botão flutuante "Fale comigo" (right/bottom 22),
