@@ -31,6 +31,19 @@ describe("ChatBot", () => {
     expect(screen.getByText(/avaliação completa/i)).toBeInTheDocument();
   });
 
+  it("responde valores de referência de mercado e duração", () => {
+    render(<ChatBot />);
+    fireEvent.click(screen.getByLabelText("Abrir assistente virtual"));
+    fireEvent.click(screen.getByRole("button", { name: "Valores e convênios" }));
+
+    expect(screen.getByText(/primeira consulta é R\$ 220/i)).toBeInTheDocument();
+    expect(screen.getByText(/retorno, R\$ 130, em até 30 dias/i)).toBeInTheDocument();
+    expect(screen.getByText(/particular, com recibo/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Como funciona" }));
+    expect(screen.getByText(/dura cerca de 60 minutos/i)).toBeInTheDocument();
+  });
+
   it("não dá orientação nutricional individual e encaminha ao WhatsApp", () => {
     const openSpy = jest.spyOn(window, "open").mockImplementation(() => null);
     render(<ChatBot />);
