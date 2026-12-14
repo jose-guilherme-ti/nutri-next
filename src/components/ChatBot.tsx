@@ -37,10 +37,12 @@ import {
 } from "@mui/material";
 
 // Mesma identidade visual da LandingPage.
+const GOLD = "#e0cf31";
 const GREEN = "#173f35";
 const GREEN_DARK = "#0f3028";
 const CREAM = "#f6f2e9";
 const ORANGE = "#c87942";
+const ORANGE_DARK = "#a0612c";
 const INK = "#17211e";
 const MUTED = "#6b746f";
 const LINE = "#ddd8cc";
@@ -279,7 +281,7 @@ export default function ChatBot() {
             direction="row"
             alignItems="center"
             justifyContent="space-between"
-            sx={{ bgcolor: GREEN, color: "#fff", px: 2.25, py: 1.5, flexShrink: 0 }}
+            sx={{ bgcolor: ORANGE_DARK, color: "#fff", px: 2.25, py: 1.5, flexShrink: 0 }}
           >
             <Box>
               <Typography sx={{ fontWeight: 700, fontSize: 15 }}>
@@ -496,9 +498,9 @@ export default function ChatBot() {
               onClick={handleSend}
               aria-label="Enviar mensagem"
               sx={{
-                bgcolor: GREEN,
+                bgcolor: ORANGE,
                 color: "#fff",
-                "&:hover": { bgcolor: GREEN_DARK },
+                "&:hover": { bgcolor: ORANGE_DARK },
               }}
             >
               <Send size={18} />
@@ -524,7 +526,7 @@ export default function ChatBot() {
             sm: 92,
           },
           minHeight: 52,
-          bgcolor: GREEN,
+          bgcolor: ORANGE,
           color: "#fff",
           borderRadius: "100px",
           px: 2.25,
@@ -536,7 +538,7 @@ export default function ChatBot() {
           zIndex: 30,
           transition: ".22s ease",
           "&:hover": {
-            bgcolor: GREEN_DARK,
+            bgcolor: ORANGE_DARK,
             transform: "translateY(-4px) scale(1.03)",
           },
           "@media(max-width:850px)": {
